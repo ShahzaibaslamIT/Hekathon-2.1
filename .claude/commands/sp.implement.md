@@ -2,6 +2,37 @@
 description: Execute the implementation plan by processing and executing all tasks defined in tasks.md
 ---
 
+## Quick Reference: Phase I In-Memory Todo CLI
+
+**For Phase I projects, follow this high-level execution flow:**
+
+### 1. Project Initialization
+- Run `uv init` to create the project structure
+- Create `src/` directory for code and `specs_history/` for documentation
+- Configure `pyproject.toml` for Python 3.13+
+
+### 2. Data Layer Logic
+**Component: Task Dataclass**
+- Fields: `id: int`, `title: str`, `description: str`, `is_completed: bool`
+
+**Component: TodoStore Class**
+- Method `add(title, desc)`: Generate ID and append to list
+- Method `list()`: Return all tasks for display
+- Method `update(id, title, desc)`: Find by ID and modify
+- Method `delete(id)`: Remove from list by ID
+- Method `toggle(id)`: Flip `is_completed` status
+
+### 3. User Interface (CLI)
+- **Loop**: Implement `while True` loop in `src/main.py`
+- **Display**: Print list using format: `[ID] [Status] Title: Description`
+- **Input**: Capture user choice (1-6) and map to TodoStore methods
+
+### 4. Compliance Check
+- **Constraint**: Ensure no manual code was written; verify via git logs/AI history
+- **Structure**: Confirm presence of constitutional requirements (SDD, clean code, etc.)
+
+---
+
 ## User Input
 
 ```text
